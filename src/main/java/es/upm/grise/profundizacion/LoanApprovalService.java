@@ -18,39 +18,39 @@ public class LoanApprovalService {
             Applicant applicant,
             int amountRequested,
             int termMonths
-    ) {
-        validate(applicant, amountRequested, termMonths);
+    ) { // 1
+        validate(applicant, amountRequested, termMonths); // 2
 
-        int score = applicant.creditScore();
-        boolean hasDefaults = applicant.hasRecentDefaults();
-        int income = applicant.monthlyIncome();
+        int score = applicant.creditScore(); // 3
+        boolean hasDefaults = applicant.hasRecentDefaults(); // 4
+        int income = applicant.monthlyIncome(); // 5
 
-        Decision decision;
+        Decision decision; // 6
 
-        if (score < 500) {
-            decision = Decision.REJECTED;
-        } else if (score < 650) {
-            if (income >= 2500 && !hasDefaults) {
-                decision = Decision.MANUAL_REVIEW;
+        if (score < 500) { // 7
+            decision = Decision.REJECTED; // 8
+        } else if (score < 650) { // 9
+            if (income >= 2500 /* 10 */ && !hasDefaults) { // 11
+                decision = Decision.MANUAL_REVIEW; // 12
             } else {
-                decision = Decision.REJECTED;
+                decision = Decision.REJECTED;  // 13
             }
         } else {
-            if (amountRequested <= income * 8) {
-                decision = Decision.APPROVED;
+            if (amountRequested <= income * 8) { // 14
+                decision = Decision.APPROVED; // 15
             } else {
-                decision = Decision.MANUAL_REVIEW;
+                decision = Decision.MANUAL_REVIEW; // 16
             }
         }
 
-        if (decision == Decision.MANUAL_REVIEW
-                && applicant.isVip()
-                && score >= 600
-                && !hasDefaults) {
-            decision = Decision.APPROVED;
+        if (decision == Decision.MANUAL_REVIEW // 17
+                && applicant.isVip() // 18
+                && score >= 600 // 19
+                && !hasDefaults) { // 20
+            decision = Decision.APPROVED; // 21
         }
 
-        return decision;
+        return decision; // 22
     }
 
     private void validate(Applicant applicant, int amountRequested, int termMonths) {
