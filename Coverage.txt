@@ -1,0 +1,4 @@
+                    Class method Line Branch
+LoanApprovalService 100%   100%   86%   70%
+Solo obtenemos un 86% en lineas debido a que no pasamos por las
+lineas de la función validate. Nos pasa lo mismo con branch.
