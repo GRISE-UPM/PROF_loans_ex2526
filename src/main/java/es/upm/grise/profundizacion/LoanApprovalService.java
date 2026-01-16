@@ -19,31 +19,31 @@ public class LoanApprovalService {
             int amountRequested,
             int termMonths
     ) {
+    	// 1. coger los datos por database
         validate(applicant, amountRequested, termMonths);
-
         int score = applicant.creditScore();
         boolean hasDefaults = applicant.hasRecentDefaults();
         int income = applicant.monthlyIncome();
 
         Decision decision;
-
+        // 2. judge el score de este user sino menor que 500. si es así , rejected.
         if (score < 500) {
             decision = Decision.REJECTED;
-        } else if (score < 650) {
-            if (income >= 2500 && !hasDefaults) {
+        } else if (score < 650) { // 3. judge el score de este user menor que 650
+            if (income >= 2500 && !hasDefaults) { // 4. income más o iqual que 2500
                 decision = Decision.MANUAL_REVIEW;
-            } else {
+            } else { 
                 decision = Decision.REJECTED;
             }
         } else {
-            if (amountRequested <= income * 8) {
+            if (amountRequested <= income * 8) { // 5. calcular el amountRequested es menos que el income*8 o no.
                 decision = Decision.APPROVED;
             } else {
                 decision = Decision.MANUAL_REVIEW;
             }
         }
 
-        if (decision == Decision.MANUAL_REVIEW
+        if (decision == Decision.MANUAL_REVIEW //6. si el decision es Manual_Review....etc.
                 && applicant.isVip()
                 && score >= 600
                 && !hasDefaults) {
