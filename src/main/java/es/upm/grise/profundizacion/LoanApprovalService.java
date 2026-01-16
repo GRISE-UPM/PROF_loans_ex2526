@@ -14,6 +14,7 @@ public class LoanApprovalService {
      * - >= 650 -> si amount <= income*8 -> APPROVED; si no -> MANUAL_REVIEW
      * - Además, si el cliente es VIP y score>=600 y no tiene impagos -> se eleva a APPROVED si estaba en MANUAL_REVIEW
      */
+    
     public Decision evaluateLoan(
             Applicant applicant,
             int amountRequested,
@@ -25,32 +26,32 @@ public class LoanApprovalService {
         boolean hasDefaults = applicant.hasRecentDefaults();
         int income = applicant.monthlyIncome();
 
-        Decision decision;
+        Decision decision; //1
 
-        if (score < 500) {
-            decision = Decision.REJECTED;
-        } else if (score < 650) {
-            if (income >= 2500 && !hasDefaults) {
-                decision = Decision.MANUAL_REVIEW;
+        if (score < 500) {//2
+            decision = Decision.REJECTED;//3
+        } else if (score < 650) {//4
+            if (income >= 2500 && !hasDefaults) {//5 y 6
+                decision = Decision.MANUAL_REVIEW;//7
             } else {
-                decision = Decision.REJECTED;
+                decision = Decision.REJECTED;//8
             }
         } else {
-            if (amountRequested <= income * 8) {
-                decision = Decision.APPROVED;
+            if (amountRequested <= income * 8) {//9
+                decision = Decision.APPROVED;//10
             } else {
-                decision = Decision.MANUAL_REVIEW;
+                decision = Decision.MANUAL_REVIEW;//11
             }
         }
 
-        if (decision == Decision.MANUAL_REVIEW
-                && applicant.isVip()
-                && score >= 600
-                && !hasDefaults) {
-            decision = Decision.APPROVED;
+        if (decision == Decision.MANUAL_REVIEW//12
+                && applicant.isVip()//13
+                && score >= 600//14
+                && !hasDefaults) {//15
+            decision = Decision.APPROVED;//16
         }
 
-        return decision;
+        return decision;//17
     }
 
     private void validate(Applicant applicant, int amountRequested, int termMonths) {
