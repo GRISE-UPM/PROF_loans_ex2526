@@ -27,16 +27,16 @@ public class LoanApprovalService {
 
         Decision decision;
 
-        if (score < 500) {
+        if (score < 500) { //5
             decision = Decision.REJECTED;
-        } else if (score < 650) {
-            if (income >= 2500 && !hasDefaults) {
+        } else if (score < 650) { //6
+            if (income >= 2500 && !hasDefaults) { // 7 income y 8 impagos
                 decision = Decision.MANUAL_REVIEW;
             } else {
                 decision = Decision.REJECTED;
             }
         } else {
-            if (amountRequested <= income * 8) {
+            if (amountRequested <= income * 8) { // 9
                 decision = Decision.APPROVED;
             } else {
                 decision = Decision.MANUAL_REVIEW;
@@ -44,9 +44,9 @@ public class LoanApprovalService {
         }
 
         if (decision == Decision.MANUAL_REVIEW
-                && applicant.isVip()
-                && score >= 600
-                && !hasDefaults) {
+                && applicant.isVip() //10
+                && score >= 600 //11
+                && !hasDefaults) { //12
             decision = Decision.APPROVED;
         }
 
@@ -55,16 +55,16 @@ public class LoanApprovalService {
 
     private void validate(Applicant applicant, int amountRequested, int termMonths) {
         Objects.requireNonNull(applicant, "applicant cannot be null");
-        if (amountRequested <= 0) {
+        if (amountRequested <= 0) { //1
             throw new IllegalArgumentException("amountRequested must be > 0");
         }
-        if (termMonths < 6 || termMonths > 84) {
+        if (termMonths < 6 || termMonths > 84) { //2
             throw new IllegalArgumentException("termMonths must be between 6 and 84");
         }
-        if (applicant.monthlyIncome() <= 0) {
+        if (applicant.monthlyIncome() <= 0) { //3
             throw new IllegalArgumentException("monthlyIncome must be > 0");
         }
-        if (applicant.creditScore() < 0 || applicant.creditScore() > 850) {
+        if (applicant.creditScore() < 0 || applicant.creditScore() > 850) { //4
             throw new IllegalArgumentException("creditScore must be between 0 and 850");
         }
     }
