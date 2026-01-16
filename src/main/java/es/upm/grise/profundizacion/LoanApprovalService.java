@@ -19,7 +19,7 @@ public class LoanApprovalService {
             int amountRequested,
             int termMonths
     ) {
-        validate(applicant, amountRequested, termMonths);
+        validate(applicant, amountRequested, termMonths);       //1
 
         int score = applicant.creditScore();
         boolean hasDefaults = applicant.hasRecentDefaults();
@@ -27,30 +27,30 @@ public class LoanApprovalService {
 
         Decision decision;
 
-        if (score < 500) {
-            decision = Decision.REJECTED;
-        } else if (score < 650) {
-            if (income >= 2500 && !hasDefaults) {
-                decision = Decision.MANUAL_REVIEW;
+        if (score < 500) {                                      //2
+            decision = Decision.REJECTED;                       //3
+        } else if (score < 650) {                               
+            if (income >= 2500 && !hasDefaults) {               //4
+                decision = Decision.MANUAL_REVIEW;              //5
             } else {
-                decision = Decision.REJECTED;
+                decision = Decision.REJECTED;                   //6
             }
         } else {
-            if (amountRequested <= income * 8) {
-                decision = Decision.APPROVED;
+            if (amountRequested <= income * 8) {                //7
+                decision = Decision.APPROVED;                   //8
             } else {
-                decision = Decision.MANUAL_REVIEW;
+                decision = Decision.MANUAL_REVIEW;              //9
             }
         }
 
-        if (decision == Decision.MANUAL_REVIEW
+        if (decision == Decision.MANUAL_REVIEW                  //10
                 && applicant.isVip()
                 && score >= 600
                 && !hasDefaults) {
-            decision = Decision.APPROVED;
+            decision = Decision.APPROVED;                       //11
         }
 
-        return decision;
+        return decision;                                        //12
     }
 
     private void validate(Applicant applicant, int amountRequested, int termMonths) {
