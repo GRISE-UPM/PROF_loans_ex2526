@@ -19,6 +19,7 @@ public class LoanApprovalService {
             int amountRequested,
             int termMonths
     ) {
+    	// BASE = 1 NODO1
         validate(applicant, amountRequested, termMonths);
 
         int score = applicant.creditScore();
@@ -27,46 +28,49 @@ public class LoanApprovalService {
 
         Decision decision;
 
-        if (score < 500) {
-            decision = Decision.REJECTED;
-        } else if (score < 650) {
-            if (income >= 2500 && !hasDefaults) {
-                decision = Decision.MANUAL_REVIEW;
+        if (score < 500) { // +1 NODO2
+            decision = Decision.REJECTED; // NODO3
+        } else if (score < 650) { // +1 NODO4
+            if (income >= 2500 && !hasDefaults) { // +2 NODO5
+                decision = Decision.MANUAL_REVIEW; // NODO6
             } else {
-                decision = Decision.REJECTED;
+                decision = Decision.REJECTED; // NODO7
             }
         } else {
-            if (amountRequested <= income * 8) {
-                decision = Decision.APPROVED;
+            if (amountRequested <= income * 8) { // +1 NODO8
+                decision = Decision.APPROVED; // NODO9
             } else {
-                decision = Decision.MANUAL_REVIEW;
+                decision = Decision.MANUAL_REVIEW; // NODO10
             }
         }
 
-        if (decision == Decision.MANUAL_REVIEW
-                && applicant.isVip()
-                && score >= 600
-                && !hasDefaults) {
-            decision = Decision.APPROVED;
-        }
+        if (decision == Decision.MANUAL_REVIEW // +1 NODO11
+                && applicant.isVip() // +1
+                && score >= 600 // +1
+                && !hasDefaults) { // +1 
+            decision = Decision.APPROVED; // NODO12
+        } 
 
-        return decision;
+        return decision; // NODO13
+        // TOTAL = 10 
     }
-
+    
     private void validate(Applicant applicant, int amountRequested, int termMonths) {
-        Objects.requireNonNull(applicant, "applicant cannot be null");
-        if (amountRequested <= 0) {
+    	// BASE = 1
+        Objects.requireNonNull(applicant, "applicant cannot be null"); // +1
+        if (amountRequested <= 0) { // +1
             throw new IllegalArgumentException("amountRequested must be > 0");
         }
-        if (termMonths < 6 || termMonths > 84) {
+        if (termMonths < 6 || termMonths > 84) { // +2
             throw new IllegalArgumentException("termMonths must be between 6 and 84");
         }
-        if (applicant.monthlyIncome() <= 0) {
+        if (applicant.monthlyIncome() <= 0) { // +1
             throw new IllegalArgumentException("monthlyIncome must be > 0");
         }
-        if (applicant.creditScore() < 0 || applicant.creditScore() > 850) {
+        if (applicant.creditScore() < 0 || applicant.creditScore() > 850) { // +2
             throw new IllegalArgumentException("creditScore must be between 0 and 850");
         }
+        //TOTAL = 8 
     }
 
     public enum Decision {
@@ -75,4 +79,3 @@ public class LoanApprovalService {
 
     public record Applicant(int monthlyIncome, int creditScore, boolean hasRecentDefaults, boolean isVip) { }
 }
-
