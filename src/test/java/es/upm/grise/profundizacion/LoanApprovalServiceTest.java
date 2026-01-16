@@ -63,9 +63,8 @@ public class LoanApprovalServiceTest {
 
     @Test
     void caso_camino_basico_10() {
-        LoanApprovalService.Applicant applicant = new LoanApprovalService.Applicant(1, 650, false, false);
-        assertEquals(LoanApprovalService.Decision.MANUAL_REVIEW, service.evaluateLoan(applicant, 10, 10));
+        LoanApprovalService.Applicant applicant = new LoanApprovalService.Applicant(1, 650, false, true);
+        assertEquals(LoanApprovalService.Decision.APPROVED, service.evaluateLoan(applicant, 10, 10));
     }
-
     
 }
