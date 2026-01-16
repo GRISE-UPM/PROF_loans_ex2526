@@ -25,32 +25,32 @@ public class LoanApprovalService {
         boolean hasDefaults = applicant.hasRecentDefaults();
         int income = applicant.monthlyIncome();
 
-        Decision decision;
+        Decision decision; // NODO 0
 
-        if (score < 500) {
-            decision = Decision.REJECTED;
-        } else if (score < 650) {
-            if (income >= 2500 && !hasDefaults) {
-                decision = Decision.MANUAL_REVIEW;
+        if (score < 500) { // NODO 1
+            decision = Decision.REJECTED; // NODO 2
+        } else if (score < 650) { // NODO 3
+            if (income >= 2500 && !hasDefaults) { // NODO  5
+                decision = Decision.MANUAL_REVIEW; // NODO 8
             } else {
-                decision = Decision.REJECTED;
+                decision = Decision.REJECTED; // NODO 9
             }
         } else {
-            if (amountRequested <= income * 8) {
-                decision = Decision.APPROVED;
+            if (amountRequested <= income * 8) { // NODO 4
+                decision = Decision.APPROVED; // NODO 6
             } else {
-                decision = Decision.MANUAL_REVIEW;
+                decision = Decision.MANUAL_REVIEW; // NODO 7
             }
         }
 
-        if (decision == Decision.MANUAL_REVIEW
+        if (decision == Decision.MANUAL_REVIEW // NODO 10
                 && applicant.isVip()
                 && score >= 600
                 && !hasDefaults) {
-            decision = Decision.APPROVED;
+            decision = Decision.APPROVED; // NODO 11
         }
 
-        return decision;
+        return decision; // NODO 12
     }
 
     private void validate(Applicant applicant, int amountRequested, int termMonths) {
