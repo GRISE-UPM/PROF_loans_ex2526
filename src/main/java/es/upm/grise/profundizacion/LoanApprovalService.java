@@ -52,9 +52,9 @@ public class LoanApprovalService {
         } 
 
         return decision; // NODO13
-        // TOTAL = 10 clases de equivalencia.
+        // TOTAL = 10 
     }
-
+    
     private void validate(Applicant applicant, int amountRequested, int termMonths) {
     	// BASE = 1
         Objects.requireNonNull(applicant, "applicant cannot be null"); // +1
@@ -70,7 +70,7 @@ public class LoanApprovalService {
         if (applicant.creditScore() < 0 || applicant.creditScore() > 850) { // +2
             throw new IllegalArgumentException("creditScore must be between 0 and 850");
         }
-        //TOTAL = 8 clases de equivalencia.
+        //TOTAL = 8 
     }
 
     public enum Decision {
@@ -79,5 +79,3 @@ public class LoanApprovalService {
 
     public record Applicant(int monthlyIncome, int creditScore, boolean hasRecentDefaults, boolean isVip) { }
 }
-
-//Hacen falta 17 tests para probarlo todo (el happy ending de validate se integra en los tests de evaluateLoan).
