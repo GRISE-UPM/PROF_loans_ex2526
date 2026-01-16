@@ -18,7 +18,7 @@ public class LoanApprovalService {
 		//Node 1
 		validate(applicant, amountRequested, termMonths);
 
-		// Node 11
+		// Node 10
 		int score = applicant.creditScore();
 		boolean hasDefaults = applicant.hasRecentDefaults();
 		int income = applicant.monthlyIncome();
@@ -26,60 +26,58 @@ public class LoanApprovalService {
 		Decision decision;
 
 		if (score < 500) {
-			// Node 12
 			decision = Decision.REJECTED;
-			// Node 13
+			// Node 11
 		} else if (score < 650) {
-			// Node 14
+			// Node 12
 			if (income >= 2500 && !hasDefaults) {
-				// Node 15
+				// Node 13
 				decision = Decision.MANUAL_REVIEW;
 			} else {
-				// Node 16
+				// Node 14
 				decision = Decision.REJECTED;
 			}
 		} else {
-			// Node 17
+			// Node 15
 			if (amountRequested <= income * 8) {
-				// Node 18
+				// Node 16
 				decision = Decision.APPROVED;
 			} else {
-				// Node 19
+				// Node 17
 				decision = Decision.MANUAL_REVIEW;
 			}
 		}
 
-		// Node 20
+		// Node 18
 		if (decision == Decision.MANUAL_REVIEW && applicant.isVip() && score >= 600 && !hasDefaults) {
-			// Node 21
+			// Node 19
 			decision = Decision.APPROVED;
 		}
 
-		// Node 22
+		// Node 20
 		return decision;
 	}
 
 	private void validate(Applicant applicant, int amountRequested, int termMonths) {
-		// Node 2
 		Objects.requireNonNull(applicant, "applicant cannot be null");
-		// Node 3
+		// Node 2
 		if (amountRequested <= 0) {
-			// Node 4
+			// Node 3
 			throw new IllegalArgumentException("amountRequested must be > 0");
 		}
-		// Node 5
+		// Node 4
 		if (termMonths < 6 || termMonths > 84) {
-			// Node 6
+			// Node 5
 			throw new IllegalArgumentException("termMonths must be between 6 and 84");
 		}
-		// Node 7
+		// Node 6
 		if (applicant.monthlyIncome() <= 0) {
-			// Node 8
+			// Node 7
 			throw new IllegalArgumentException("monthlyIncome must be > 0");
 		}
-		// Node 9
+		// Node 8
 		if (applicant.creditScore() < 0 || applicant.creditScore() > 850) {
-			// Node 10
+			// Node 9
 			throw new IllegalArgumentException("creditScore must be between 0 and 850");
 		}
 	}
